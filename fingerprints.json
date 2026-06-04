@@ -1,0 +1,46 @@
+{
+    "Infrastructure": {
+        "Cloudflare": {"sigs": ["cloudflare", "cf-ray", "cf-cache-status", "__cf_bm", "cf-connecting-ip"], "cat": "CDN"},
+        "Akamai": {"sigs": ["akamai", "edgekey", "ak-grn", "x-akamai-transformed"], "cat": "CDN"},
+        "Fastly": {"sigs": ["fastly", "x-fastly-request-id", "x-fastly-cache"], "cat": "CDN"},
+        "Sucuri": {"sigs": ["sucuri", "x-sucuri-id", "x-sucuri-cache"], "cat": "WAF"},
+        "Imperva": {"sigs": ["incap_ses", "visid_incap", "x-iinfo", "reese84"], "cat": "WAF"},
+        "F5 BIG-IP": {"sigs": ["mrghandshake", "f5_cspm", "bigipserver"], "cat": "WAF"},
+        "Palo Alto": {"sigs": ["khash"], "cat": "WAF"},
+        "Barracuda": {"sigs": ["barra_counter_session"], "cat": "WAF"},
+
+        "Vercel": {"sigs": ["x-vercel-id", "x-vercel-cache"], "cat": "Hosting"},
+        "Netlify": {"sigs": ["x-nf-request-id", "netlify"], "cat": "Hosting"},
+        "Heroku": {"sigs": ["heroku", "x-heroku-queue-wait-time"], "cat": "Hosting"},
+        "GitHub Pages": {"sigs": ["github.io"], "cat": "Hosting"},
+
+        "AWS": {"sigs": ["x-amz-", "awselb/"], "cat": "Cloud"},
+        "GCP": {"sigs": ["x-goog-", "p3p: cp="], "cat": "Cloud"},
+        "Azure": {"sigs": ["x-ms-", "azure-"], "cat": "Cloud"},
+
+        "Kubernetes": {"sigs": ["k8s-app", "kubernetes.io"], "cat": "Container"},
+        "Docker": {"sigs": ["docker-distribution-api-version"], "cat": "Container"},
+        "Nginx": {"sigs": ["server: nginx"], "cat": "Reverse Proxy"},
+        "Apache": {"sigs": ["server: apache"], "cat": "Reverse Proxy"}
+    },
+    "Frontend": {
+        "Next.js": {"sigs": ["_next/static", "x-nextjs-cache"], "cat": "Framework"},
+        "Nuxt.js": {"sigs": ["__nuxt", "x-nuxt-cache"], "cat": "Framework"},
+        "React": {"sigs": ["react-dom", "react.production"], "cat": "Library"},
+        "Vue.js": {"sigs": ["vue.js", "v-cloak"], "cat": "Library"},
+        "Angular": {"sigs": ["ng-app", "angular.json"], "cat": "Framework"},
+        "Svelte": {"sigs": ["svelte-"], "cat": "Framework"},
+        "Tailwind CSS": {"sigs": ["tailwind", "tw-text"], "cat": "CSS"}
+    },
+    "Backend": {
+        "WordPress": {"sigs": ["wp-content", "wp-includes"], "cat": "CMS"},
+        "Laravel": {"sigs": ["laravel_session", "XSRF-TOKEN"], "cat": "Framework"},
+        "Django": {"sigs": ["csrftoken", "django-cms"], "cat": "Framework"},
+        "Node.js": {"sigs": ["x-powered-by: express", "x-powered-by: next.js"], "cat": "Language"},
+        "PHP": {"sigs": ["x-powered-by: php", "phpmyadmin"], "cat": "Language"},
+        "Python": {"sigs": ["x-powered-by: flask", "x-powered-by: django"], "cat": "Language"},
+        "Ruby on Rails": {"sigs": ["x-powered-by: rails"], "cat": "Framework"},
+        "Supabase": {"sigs": ["supabase-key", "supabase-auth-token"], "cat": "BaaS"},
+        "Firebase": {"sigs": ["firebaseio.com", "firebase-storage"], "cat": "BaaS"}
+    }
+}

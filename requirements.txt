@@ -1,0 +1,6 @@
+httpx[http2]
+playwright
+Pillow
+imagehash
+mmh3
+uvloop; sys_platform != 'win32'
