@@ -1,0 +1,6 @@
+include fingerprints.json
+include man/s1mple.1
+include completions/s1mple.bash
+include LICENSE
+include README.md
+include CHANGELOG.md

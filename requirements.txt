@@ -1,6 +1,6 @@
 httpx[http2]
-playwright
+mmh3
 Pillow
 imagehash
-mmh3
-uvloop; sys_platform != 'win32'
+uvloop; sys_platform != "win32"
+# optional: pip install '.[screenshots]' && playwright install chromium

@@ -1,46 +1,63 @@
 {
-    "Infrastructure": {
-        "Cloudflare": {"sigs": ["cloudflare", "cf-ray", "cf-cache-status", "__cf_bm", "cf-connecting-ip"], "cat": "CDN"},
-        "Akamai": {"sigs": ["akamai", "edgekey", "ak-grn", "x-akamai-transformed"], "cat": "CDN"},
-        "Fastly": {"sigs": ["fastly", "x-fastly-request-id", "x-fastly-cache"], "cat": "CDN"},
-        "Sucuri": {"sigs": ["sucuri", "x-sucuri-id", "x-sucuri-cache"], "cat": "WAF"},
-        "Imperva": {"sigs": ["incap_ses", "visid_incap", "x-iinfo", "reese84"], "cat": "WAF"},
-        "F5 BIG-IP": {"sigs": ["mrghandshake", "f5_cspm", "bigipserver"], "cat": "WAF"},
-        "Palo Alto": {"sigs": ["khash"], "cat": "WAF"},
-        "Barracuda": {"sigs": ["barra_counter_session"], "cat": "WAF"},
-
-        "Vercel": {"sigs": ["x-vercel-id", "x-vercel-cache"], "cat": "Hosting"},
-        "Netlify": {"sigs": ["x-nf-request-id", "netlify"], "cat": "Hosting"},
-        "Heroku": {"sigs": ["heroku", "x-heroku-queue-wait-time"], "cat": "Hosting"},
-        "GitHub Pages": {"sigs": ["github.io"], "cat": "Hosting"},
-
-        "AWS": {"sigs": ["x-amz-", "awselb/"], "cat": "Cloud"},
-        "GCP": {"sigs": ["x-goog-", "p3p: cp="], "cat": "Cloud"},
-        "Azure": {"sigs": ["x-ms-", "azure-"], "cat": "Cloud"},
-
-        "Kubernetes": {"sigs": ["k8s-app", "kubernetes.io"], "cat": "Container"},
-        "Docker": {"sigs": ["docker-distribution-api-version"], "cat": "Container"},
-        "Nginx": {"sigs": ["server: nginx"], "cat": "Reverse Proxy"},
-        "Apache": {"sigs": ["server: apache"], "cat": "Reverse Proxy"}
-    },
-    "Frontend": {
-        "Next.js": {"sigs": ["_next/static", "x-nextjs-cache"], "cat": "Framework"},
-        "Nuxt.js": {"sigs": ["__nuxt", "x-nuxt-cache"], "cat": "Framework"},
-        "React": {"sigs": ["react-dom", "react.production"], "cat": "Library"},
-        "Vue.js": {"sigs": ["vue.js", "v-cloak"], "cat": "Library"},
-        "Angular": {"sigs": ["ng-app", "angular.json"], "cat": "Framework"},
-        "Svelte": {"sigs": ["svelte-"], "cat": "Framework"},
-        "Tailwind CSS": {"sigs": ["tailwind", "tw-text"], "cat": "CSS"}
-    },
-    "Backend": {
-        "WordPress": {"sigs": ["wp-content", "wp-includes"], "cat": "CMS"},
-        "Laravel": {"sigs": ["laravel_session", "XSRF-TOKEN"], "cat": "Framework"},
-        "Django": {"sigs": ["csrftoken", "django-cms"], "cat": "Framework"},
-        "Node.js": {"sigs": ["x-powered-by: express", "x-powered-by: next.js"], "cat": "Language"},
-        "PHP": {"sigs": ["x-powered-by: php", "phpmyadmin"], "cat": "Language"},
-        "Python": {"sigs": ["x-powered-by: flask", "x-powered-by: django"], "cat": "Language"},
-        "Ruby on Rails": {"sigs": ["x-powered-by: rails"], "cat": "Framework"},
-        "Supabase": {"sigs": ["supabase-key", "supabase-auth-token"], "cat": "BaaS"},
-        "Firebase": {"sigs": ["firebaseio.com", "firebase-storage"], "cat": "BaaS"}
-    }
+  "Infrastructure": {
+    "Cloudflare": {"headers": ["cf-ray", "cf-cache-status", "cf-mitigated"], "cookies": ["__cf_bm", "cf_clearance"], "body": [], "cat": "CDN"},
+    "Akamai": {"headers": ["x-akamai-transformed", "akamai-grn"], "cookies": [], "body": [], "cat": "CDN"},
+    "Fastly": {"headers": ["x-fastly-request-id", "x-served-by"], "cookies": [], "body": [], "cat": "CDN"},
+    "Cloudfront": {"headers": ["x-amz-cf-id", "x-amz-cf-pop"], "cookies": [], "body": [], "cat": "CDN"},
+    "BunnyCDN": {"headers": ["cdn-pullzone", "server: bunnycdn"], "cookies": [], "body": [], "cat": "CDN"},
+    "Sucuri": {"headers": ["x-sucuri-id", "x-sucuri-cache"], "cookies": [], "body": [], "cat": "WAF"},
+    "Imperva": {"headers": ["x-iinfo"], "cookies": ["incap_ses", "visid_incap"], "body": [], "cat": "WAF"},
+    "F5 BIG-IP": {"headers": [], "cookies": ["mrghandshake", "bigipserver"], "body": [], "cat": "WAF"},
+    "AWS WAF": {"headers": ["x-amzn-waf-action"], "cookies": ["aws-waf-token"], "body": [], "cat": "WAF"},
+    "Vercel": {"headers": ["x-vercel-id", "x-vercel-cache"], "cookies": [], "body": [], "cat": "Hosting"},
+    "Netlify": {"headers": ["x-nf-request-id"], "cookies": [], "body": ["netlify"], "cat": "Hosting"},
+    "Heroku": {"headers": ["via: 1.1 vegur"], "cookies": [], "body": [], "cat": "Hosting"},
+    "GitHub Pages": {"headers": ["x-github-request-id"], "cookies": [], "body": [], "cat": "Hosting"},
+    "Shopify": {"headers": ["x-shopid", "x-shopify-stage"], "cookies": [], "body": ["cdn.shopify.com"], "cat": "Hosting"},
+    "AWS": {"headers": ["x-amz-apigw-id", "awselb/", "x-amz-cf-id"], "cookies": [], "body": [], "cat": "Cloud"},
+    "GCP": {"headers": ["x-goog-generation", "x-guploader-uploadid"], "cookies": [], "body": [], "cat": "Cloud"},
+    "Azure": {"headers": ["x-ms-request-id", "x-azure-ref"], "cookies": [], "body": [], "cat": "Cloud"},
+    "Kubernetes": {"headers": ["x-kubernetes"], "cookies": [], "body": [], "cat": "Container"},
+    "Nginx": {"headers": ["server: nginx"], "cookies": [], "body": [], "cat": "Reverse Proxy"},
+    "Apache": {"headers": ["server: apache"], "cookies": [], "body": [], "cat": "Reverse Proxy"},
+    "OpenResty": {"headers": ["server: openresty"], "cookies": [], "body": [], "cat": "Reverse Proxy"},
+    "IIS": {"headers": ["server: microsoft-iis"], "cookies": [], "body": [], "cat": "Reverse Proxy"},
+    "Caddy": {"headers": ["server: caddy"], "cookies": [], "body": [], "cat": "Reverse Proxy"}
+  },
+  "Frontend": {
+    "Next.js": {"headers": ["x-nextjs-cache", "x-powered-by: next.js"], "cookies": ["__next_hmr_refresh_hash__"], "body": ["_next/static"], "cat": "Framework"},
+    "Nuxt.js": {"headers": ["x-nuxt-cache"], "cookies": [], "body": ["__nuxt"], "cat": "Framework"},
+    "Gatsby": {"headers": ["x-gatsby"], "cookies": [], "body": ["gatsby-focus-wrapper"], "cat": "Framework"},
+    "Astro": {"headers": [], "cookies": [], "body": ["astro-island", "data-astro-cid"], "cat": "Framework"},
+    "Remix": {"headers": [], "cookies": [], "body": ["__remixcontext"], "cat": "Framework"},
+    "React": {"headers": [], "cookies": [], "body": ["react-dom", "data-reactroot"], "cat": "Library"},
+    "Vue.js": {"headers": [], "cookies": [], "body": ["__vue__", "data-v-app"], "cat": "Library"},
+    "Angular": {"headers": [], "cookies": [], "body": ["ng-version", "_ngcontent"], "cat": "Framework"},
+    "Svelte": {"headers": [], "cookies": [], "body": ["__svelte"], "cat": "Framework"},
+    "jQuery": {"headers": [], "cookies": [], "body": ["jquery.min.js"], "cat": "Library"},
+    "Tailwind CSS": {"headers": [], "cookies": [], "body": ["tailwindcss"], "cat": "CSS"},
+    "Bootstrap": {"headers": [], "cookies": [], "body": ["bootstrap.min.css", "bootstrap.bundle"], "cat": "CSS"}
+  },
+  "Backend": {
+    "WordPress": {"headers": ["x-powered-by: wp"], "cookies": ["wordpress_logged_in"], "body": ["wp-content", "wp-includes", "wp-json"], "cat": "CMS"},
+    "Drupal": {"headers": ["x-generator: drupal", "x-drupal-cache"], "cookies": [], "body": ["drupal.js"], "cat": "CMS"},
+    "Joomla": {"headers": [], "cookies": [], "body": ["/media/jui/", "joomla"], "cat": "CMS"},
+    "Laravel": {"headers": [], "cookies": ["laravel_session"], "body": [], "cat": "Framework"},
+    "Django": {"headers": [], "cookies": ["csrftoken"], "body": ["csrfmiddlewaretoken"], "cat": "Framework"},
+    "Express": {"headers": ["x-powered-by: express"], "cookies": ["connect.sid"], "body": [], "cat": "Framework"},
+    "PHP": {"headers": ["x-powered-by: php"], "cookies": ["phpsessid"], "body": [], "cat": "Language"},
+    "ASP.NET": {"headers": ["x-aspnet-version", "x-powered-by: asp.net"], "cookies": ["asp.net_sessionid"], "body": [], "cat": "Language"},
+    "Spring": {"headers": ["x-application-context"], "cookies": [], "body": ["whitelabel error page"], "cat": "Framework"},
+    "Ruby on Rails": {"headers": ["x-runtime"], "cookies": ["_session_id"], "body": [], "cat": "Framework"},
+    "Supabase": {"headers": [], "cookies": ["sb-access-token"], "body": ["supabase"], "cat": "BaaS"},
+    "Firebase": {"headers": [], "cookies": [], "body": ["firebaseio.com", "firebase-storage"], "cat": "BaaS"},
+    "GraphQL": {"headers": [], "cookies": [], "body": ["/graphql", "__typename"], "cat": "BaaS"}
+  },
+  "Security": {
+    "reCAPTCHA": {"headers": [], "cookies": [], "body": ["www.google.com/recaptcha", "grecaptcha"], "cat": "Security"},
+    "hCaptcha": {"headers": [], "cookies": [], "body": ["hcaptcha.com"], "cat": "Security"},
+    "Cloudflare Turnstile": {"headers": [], "cookies": [], "body": ["challenges.cloudflare.com/turnstile"], "cat": "Security"},
+    "Auth0": {"headers": [], "cookies": [], "body": ["auth0.com", "cdn.auth0.com"], "cat": "Auth"},
+    "Okta": {"headers": [], "cookies": [], "body": ["okta.com", "oktacdn.com"], "cat": "Auth"}
+  }
 }

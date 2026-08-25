@@ -1,0 +1,82 @@
+.\" Man page for s1mple
+.TH S1MPLE 1 "August 2026" "s1mple 3.1.0" "User Commands"
+.SH NAME
+s1mple \- HTTP reconnaissance engine
+.SH SYNOPSIS
+.B s1mple
+[\fIoptions\fR]
+.SH DESCRIPTION
+S1MPLE probes HTTP services, fingerprints infrastructure, extracts secrets,
+and stores observations in a local SQLite database.
+.PP
+Alive results go to stdout. Logs, stats, and analysis go to stderr.
+When stdout is not a TTY, \fB\-silent\fR and \fB\-nc\fR are implied so the
+tool is safe to pipe.
+.PP
+Screenshots (\fB\-ss\fR) and crawling (\fB\-crawl\fR) are opt-in. \fB\-auto\fR
+enables recon probes only.
+.SH OPTIONS
+.TP
+.B \-u \fIhost\fR
+Target host(s).
+.TP
+.B \-l \fIfile\fR
+Read targets from a file.
+.TP
+.B \-scope \fIspec\fR
+Allow list: file or comma-separated patterns (\fI*.example.com\fR, CIDR, \fIre:\fR).
+.TP
+.B \-exclude \fIspec\fR
+Deny list.
+.TP
+.B \-exclude-private
+Skip RFC1918, loopback, and link-local addresses.
+.TP
+.B \-resume
+Skip targets already completed in the resume file (default \fIresume.cfg\fR).
+.TP
+.B \-dry-run
+Print expanded in-scope targets and exit.
+.TP
+.B \-silent
+No banner or progress on stderr. Forced when stdout is piped.
+.TP
+.B \-j
+JSONL on stdout.
+.TP
+.B \-auto
+Enable recon probes (title, tech, TLS, secrets, exposure, cloud, subs).
+Does not enable screenshots or crawl.
+.TP
+.B \-ss
+Playwright screenshots. Slow. Requires the screenshots extra.
+.TP
+.B \-crawl
+Follow in-scope links.
+.SH EXIT STATUS
+.TP
+.B 0
+At least one host answered, or a query/dry-run completed.
+.TP
+.B 2
+No alive hosts.
+.TP
+.B 130
+Interrupted. Resume with \fB\-resume\fR.
+.SH EXAMPLES
+.nf
+s1mple -u example.com -sc -title -td -silent
+s1mple -l hosts.txt -scope scope.txt -exclude out.txt -resume
+s1mple -u example.com -auto -og map.html
+.fi
+.SH FILES
+.TP
+.I s1mple.db
+Local intelligence database (WAL).
+.TP
+.I resume.cfg
+Crash-safe scan state. Deleted on a clean finish.
+.SH AUTHOR
+Karim Fayad
+.SH SEE ALSO
+The project README.

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s1mple"
+version = "3.1.0"
+description = "HTTP reconnaissance engine for authorized bug bounty and red-team work"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Karim Fayad" }]
+keywords = ["recon", "http", "bug-bounty", "fingerprint"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "httpx[http2]",
+    "mmh3",
+    "Pillow",
+    "imagehash",
+]
+
+[project.optional-dependencies]
+screenshots = ["playwright"]
+speed = ["uvloop; sys_platform != 'win32'"]
+
+[project.scripts]
+s1mple = "s1mple:main"
+
+[project.urls]
+Homepage = "https://github.com/karimfayadd/s1mple"
+Issues = "https://github.com/karimfayadd/s1mple/issues"
+
+[tool.setuptools]
+py-modules = [
+    "s1mple",
+    "database",
+    "intel",
+    "output",
+    "probes",
+    "visualizer",
+    "scope",
+    "resume",
+    "version",
+]
+
+[tool.setuptools.package-data]
+"" = ["fingerprints.json"]
