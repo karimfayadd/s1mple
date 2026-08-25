@@ -1,21 +1,25 @@
-MIT License
+S1MPLE Proprietary License
+Copyright (c) 2026 Karim Fayad. All rights reserved.
 
-Copyright (c) 2026 mirza
+S1MPLE is the original work of Karim Fayad. You may run and use this software,
+unmodified, for personal use and for authorized security testing.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may not, without prior written permission from Karim Fayad:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  1. Sell, rent, sublicense, or commercially redistribute this software
+     or any substantial part of it.
+  2. Modify the software and distribute those modified copies.
+  3. Rebrand, rename, or present this software as your own work.
+  4. Remove, hide, or alter copyright, author, or attribution notices.
+  5. Claim authorship or ownership of this software.
+
+Copies may be shared only in original, unmodified form, with this license
+and all author notices kept intact.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM
+USE OF THE SOFTWARE.
+
+To request other rights, contact the author through the project repository.

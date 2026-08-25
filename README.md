@@ -153,4 +153,11 @@ State is written to `resume.cfg` while the scan runs and deleted on a clean fini
 
 Only scan systems you are authorized to test.
 
+## License
+
+Copyright (c) 2026 **Karim Fayad**. All rights reserved.
+
+You may use S1MPLE as published. You may not sell it, distribute modified
+copies, remove the author notice, or claim it as your own. See `LICENSE`.
+
 Developed by **Karim Fayad**

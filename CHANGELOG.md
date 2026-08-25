@@ -9,3 +9,4 @@
 - Exit codes: `0` alive, `2` none, `130` interrupt.
 - `-dry-run`, `-max-time`, `-progress`, `-oa`, `-ih`, `-http1`, `--version`.
 - `pip install .` console script `s1mple`. Playwright is an optional extra.
+- Proprietary license: use allowed; no selling, no modified copies, authorship stays with Karim Fayad.

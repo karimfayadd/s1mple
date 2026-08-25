@@ -1,3 +1,7 @@
+"""S1MPLE HTTP reconnaissance engine.
+Copyright (c) 2026 Karim Fayad. All rights reserved.
+See LICENSE for terms of use.
+"""
 import argparse
 import asyncio
 import base64
